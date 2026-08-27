@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #12243A;
+  --navy-2: #1B3A57;
+  --cream: #F6F1E8;
+  --sand: #EBE4D6;
+  --ink: #1C1C1C;
+  --muted: #5A6773;
+  --rust: #C44E24;
+  --gold: #D4A03C;
+  --green: #2F6F4E;
+  --red: #B42318;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+button { font-family: inherit; }
