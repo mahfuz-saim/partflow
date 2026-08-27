@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// JobStatus values: "open" | "waiting_on_part" | "complete"
+// PartsDecision values: "used" | "no_parts"
+
+model Technician {
+  id     String @id // tech-mike
+  name   String
+  vanId  String @unique
+  van    Van    @relation(fields: [vanId], references: [id])
+  jobs   Job[]
+}
+
+model Van {
+  id           String        @id // VAN-12
+  technician   Technician?
+  stock        VanStock[]
+}
+
+model Part {
+  id         String     @id // thermostat
+  name       String
+  unitCost   Float
+  sellPrice  Float
+  stock      VanStock[]
+  jobParts   JobPart[]
+  waitingOn  Job[]      @relation("WaitingPart")
+}
+
+model VanStock {
+  vanId   String
+  partId  String
+  qty     Int
+  minQty  Int
+  van     Van    @relation(fields: [vanId], references: [id])
+  part    Part   @relation(fields: [partId], references: [id])
+
+  @@id([vanId, partId])
+}
+
+model Site {
+  id       String  @id
+  name     String
+  address  String
+  assets   Asset[]
+  jobs     Job[]
+}
+
+model Asset {
+  id             String  @id
+  siteId         String
+  label          String
+  brand          String
+  model          String
+  serial         String
+  installedYear  Int
+  site           Site    @relation(fields: [siteId], references: [id])
+  jobs           Job[]
+}
+
+model Job {
+  id              String           @id // WO-19482
+  siteId          String
+  assetId         String?
+  technicianId    String
+  vanId           String
+  status          String           @default("open")
+  summary         String
+  waitingPartId   String?
+  waitingEta      String?
+  partsDecision   String?
+  laborHours      Float            @default(1.5)
+  laborRate       Float            @default(145)
+  afterHours      Boolean          @default(false)
+  completedAt     DateTime?
+  site            Site             @relation(fields: [siteId], references: [id])
+  asset           Asset?           @relation(fields: [assetId], references: [id])
+  technician      Technician       @relation(fields: [technicianId], references: [id])
+  waitingPart     Part?            @relation("WaitingPart", fields: [waitingPartId], references: [id])
+  parts           JobPart[]
+}
+
+model JobPart {
+  id         Int       @id @default(autoincrement())
+  jobId      String
+  partId     String
+  qty        Int
+  sellPrice  Float
+  createdAt  DateTime  @default(now())
+  job        Job       @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  part       Part      @relation(fields: [partId], references: [id])
+}
