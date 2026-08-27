@@ -83,16 +83,16 @@ export async function seedDemo(prisma: PrismaClient) {
 
   // VAN-17 (John) — tuned to ~$5.5–7k; only Probe is LOW
   const van17Stock = [
-    { partId: "igniter",        qty: 50, minQty: 10 },
-    { partId: "thermostat",     qty: 44, minQty: 10 },
-    { partId: "gas-valve",      qty: 28, minQty: 8 },
-    { partId: "relay",          qty: 100, minQty: 10 },
-    { partId: "contactor",      qty: 60, minQty: 4 },
-    { partId: "gasket-kit",     qty: 30, minQty: 4 },
+    { partId: "igniter",        qty: 22, minQty: 10 },
+    { partId: "thermostat",     qty: 24, minQty: 10 },
+    { partId: "gas-valve",      qty: 14, minQty: 8 },
+    { partId: "relay",          qty: 50, minQty: 10 },
+    { partId: "contactor",      qty: 28, minQty: 4 },
+    { partId: "gasket-kit",     qty: 16, minQty: 4 },
     { partId: "harvest-board",  qty: 0,  minQty: 0 },
-    { partId: "capacitor",      qty: 70, minQty: 6 },
+    { partId: "capacitor",      qty: 34, minQty: 6 },
     { partId: "probe",          qty: 1,  minQty: 2 },
-    { partId: "fan-motor",      qty: 18, minQty: 2 }
+    { partId: "fan-motor",      qty: 10, minQty: 2 }
   ];
   for (const s of van17Stock) {
     await prisma.vanStock.create({ data: { vanId: "VAN-17", ...s } });
@@ -100,16 +100,16 @@ export async function seedDemo(prisma: PrismaClient) {
 
   // VAN-21 (David) — tuned to ~$9–11k; 0 LOW; has harvest board
   const van21Stock = [
-    { partId: "igniter",        qty: 70,  minQty: 10 },
-    { partId: "thermostat",     qty: 95,  minQty: 10 },
-    { partId: "gas-valve",      qty: 44,  minQty: 8 },
-    { partId: "relay",          qty: 140, minQty: 10 },
-    { partId: "contactor",      qty: 90,  minQty: 4 },
-    { partId: "gasket-kit",     qty: 48,  minQty: 4 },
-    { partId: "harvest-board",  qty: 1,   minQty: 1 },
-    { partId: "capacitor",      qty: 110, minQty: 6 },
-    { partId: "probe",          qty: 44,  minQty: 4 },
-    { partId: "fan-motor",      qty: 26,  minQty: 2 }
+    { partId: "igniter",        qty: 36, minQty: 10 },
+    { partId: "thermostat",     qty: 48, minQty: 10 },
+    { partId: "gas-valve",      qty: 22, minQty: 8 },
+    { partId: "relay",          qty: 70, minQty: 10 },
+    { partId: "contactor",      qty: 44, minQty: 4 },
+    { partId: "gasket-kit",     qty: 24, minQty: 4 },
+    { partId: "harvest-board",  qty: 1,  minQty: 1 },
+    { partId: "capacitor",      qty: 56, minQty: 6 },
+    { partId: "probe",          qty: 22, minQty: 4 },
+    { partId: "fan-motor",      qty: 14, minQty: 2 }
   ];
   for (const s of van21Stock) {
     await prisma.vanStock.create({ data: { vanId: "VAN-21", ...s } });
